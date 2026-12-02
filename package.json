@@ -1,0 +1,36 @@
+{
+  "name": "agentic-ai-rag",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ajithkumarreddy/agentic-ai-rag.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ajithkumarreddy/agentic-ai-rag/issues"
+  },
+  "homepage": "https://github.com/ajithkumarreddy/agentic-ai-rag#readme",
+  "dependencies": {
+    "@langchain/core": "^1.5.1",
+    "@langchain/google-genai": "^2.3.8",
+    "langchain": "^1.6.9",
+    "mammoth": "^1.13.0",
+    "pdf-parse": "^2.4.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10",
+    "nodemon": "^3.1.14",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
