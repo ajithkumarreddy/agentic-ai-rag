@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "dev:chroma": "chroma run --host localhost --port 8000",
     "dev:ingestion-pipeline": "tsx ./src/flows/ingestion-pipeline/index.ts"
   },
   "repository": {

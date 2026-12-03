@@ -3,7 +3,7 @@ import type { Document } from "langchain";
 
 const splitDocuments = async (
   documents: Document[],
-  chunkSize: number = 1000,
+  chunkSize: number = 2000,
   chunkOverlap: number = 0,
 ) => {
   console.log("Splitting documents into chunks...");
