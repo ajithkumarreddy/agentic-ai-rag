@@ -1,14 +1,13 @@
-import { CharacterTextSplitter } from "@langchain/textsplitters";
-import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
-import { ChromaClient } from "chromadb";
-
+import "dotenv/config";
 import loadDocuments from "./load-documents.js";
+import splitDocuments from "./split-documents.js";
 
 async function main() {
-    // load documents
-    const documents = loadDocuments();
+  // load documents
+  const documents = await loadDocuments();
 
-    // chunk documents
+  // chunk documents
+  const chunks = await splitDocuments(documents);
 }
 
 main().catch(console.error);

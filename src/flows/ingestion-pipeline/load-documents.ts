@@ -59,11 +59,11 @@ const loadDocuments = async (docsPath: string = "docs") => {
   }
 
   documents.slice(0, 2).forEach((doc, index) => {
-    console.log(`\nDocument ${index + 1}:`);
-    console.log(`Source: ${doc.metadata.source}`);
-    console.log(`Content length: ${doc.pageContent.length} characters`);
-    console.log(`Content preview: ${doc.pageContent.slice(0, 100)}...`);
-    console.log("Metadata:", doc.metadata);
+    // console.log(`\nDocument ${index + 1}:`);
+    // console.log(`Source: ${doc.metadata.source}`);
+    // console.log(`Content length: ${doc.pageContent.length} characters`);
+    // console.log(`Content preview: ${doc.pageContent.slice(0, 100)}...`);
+    // console.log("Metadata:", doc.metadata);
   });
 
   return documents;
