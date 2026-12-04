@@ -1,13 +1,51 @@
-﻿Microsoft
+﻿Microsoft is an American technology company founded in 1975 by Bill Gates and Paul Allen. The company was originally called Micro-Soft, a name combining the words microcomputer and software. The hyphen was later removed, and the company became known as Microsoft. Microsoft was established to develop software for early personal computers.
 
-Microsoft is a technology company founded in 1975 by Bill Gates and Paul Allen.
+Microsoft's first major product was Altair BASIC, a programming language developed for the Altair 8800 microcomputer. Bill Gates and Paul Allen developed this software in 1975. Altair BASIC allowed users to write and execute programs on the Altair 8800. It helped establish Microsoft as a software development company.
 
-Microsoft is best known for Windows operating systems and Microsoft Office.
+Microsoft was incorporated in the state of Washington in 1981. Bill Gates served as president, while Paul Allen served as executive vice president. The company initially focused on programming languages and operating systems before expanding into productivity software, hardware, cloud computing, gaming, and artificial intelligence.
 
-Its major products include Windows, Microsoft 365, Azure, Visual Studio, GitHub, and Xbox.
+In 1980, Microsoft introduced the Z-80 SoftCard, a hardware expansion card designed for the Apple II computer. The SoftCard allowed Apple II users to run the CP/M operating system and applications designed for CP/M. It became an important early hardware product for Microsoft.
 
-Microsoft provides cloud computing services through its Azure platform.
+Microsoft entered the operating system market with products such as XENIX and MS-DOS. In 1980, IBM selected Microsoft to provide an operating system for its upcoming personal computer. Microsoft acquired 86-DOS from Seattle Computer Products and adapted it into MS-DOS. IBM introduced its first IBM Personal Computer in August 1981 with Microsoft's MS-DOS operating system.
 
-The company also develops artificial intelligence products, including Copilot.
+MS-DOS became one of Microsoft's most important early products. It helped Microsoft establish a strong position in the personal computer software market. Microsoft continued developing operating systems and introduced Microsoft Windows in 1985. Windows provided a graphical user interface that made personal computers easier to use.
 
-Microsoft is headquartered in Redmond, Washington.
+Microsoft Windows became one of the world's most widely used desktop operating systems. Major versions include Windows 95, Windows 98, Windows XP, Windows Vista, Windows 7, Windows 8, Windows 10, and Windows 11. Windows supports personal computers, business systems, gaming, and enterprise environments.
+
+Microsoft Office is another major product family developed by Microsoft. It includes applications such as Microsoft Word, Microsoft Excel, Microsoft PowerPoint, and Microsoft Outlook. Microsoft Word is used for document creation, Excel is used for spreadsheets and data analysis, PowerPoint is used for presentations, and Outlook is used for email and calendar management.
+
+Microsoft introduced Microsoft 365 as a subscription-based productivity service. Microsoft 365 provides access to applications and cloud services such as Word, Excel, PowerPoint, Outlook, OneDrive, and Microsoft Teams. Businesses and individuals use Microsoft 365 for productivity, collaboration, file storage, and communication.
+
+Microsoft Azure is Microsoft's cloud computing platform. Azure provides infrastructure, platform, and software services through Microsoft's global data center network. Customers use Azure for virtual machines, application hosting, databases, storage, networking, artificial intelligence, analytics, and enterprise applications.
+
+Microsoft developed Visual Studio as an integrated development environment for software developers. Visual Studio supports programming languages such as C#, C++, and Visual Basic. Developers use it to build desktop applications, web applications, cloud services, mobile applications, and enterprise software.
+
+Microsoft also develops Visual Studio Code, a lightweight source code editor. Visual Studio Code supports many programming languages and extensions. Developers use it for JavaScript, TypeScript, Python, Java, C++, and web development.
+
+GitHub is a software development platform used by developers to host source code, collaborate on projects, manage repositories, and review code changes. GitHub uses Git for version control and provides features such as pull requests, issues, code reviews, and GitHub Actions.
+
+Microsoft announced its agreement to acquire GitHub on June 4, 2018. Microsoft agreed to acquire GitHub for $7.5 billion in Microsoft stock. The acquisition was completed on October 25, 2018. GitHub continued operating as a separate platform and remained available to developers across different operating systems and programming languages.
+
+Microsoft acquired LinkedIn in December 2016 for approximately $26.2 billion. LinkedIn is a professional networking platform used for professional profiles, recruitment, business networking, and career development. Microsoft retained LinkedIn as a separate service after the acquisition.
+
+Microsoft acquired Skype in 2011 for approximately $8.5 billion. Skype provided internet-based voice calls, video calls, and messaging services. Microsoft integrated Skype into its communication and productivity ecosystem.
+
+Microsoft acquired Mojang in 2014 for approximately $2.5 billion. Mojang is the Swedish video game company responsible for developing Minecraft. Minecraft became one of the most successful video games in history and remains an important part of Microsoft's gaming business.
+
+Microsoft owns Xbox, a gaming brand that includes gaming consoles, software, subscriptions, and online gaming services. The first Xbox console was released in 2001. Microsoft later introduced Xbox 360, Xbox One, and Xbox Series X and Series S consoles.
+
+Microsoft acquired Activision Blizzard in October 2023 in a transaction valued at approximately $68.7 billion. Activision Blizzard is a video game publisher responsible for popular franchises such as Call of Duty, World of Warcraft, Diablo, and Overwatch. The acquisition expanded Microsoft's gaming business and content portfolio.
+
+Microsoft Teams is a collaboration and communication platform. It supports video meetings, instant messaging, file sharing, team collaboration, and integration with Microsoft 365 applications. Organizations use Microsoft Teams for remote work and business communication.
+
+Microsoft develops artificial intelligence technologies and products. Microsoft Copilot is an AI assistant integrated into various Microsoft products and services. Microsoft also provides Azure AI services and tools for developers to build artificial intelligence applications.
+
+Microsoft invested in OpenAI and developed a strategic partnership with the company. The partnership focuses on artificial intelligence research, infrastructure, and commercial products. Microsoft provides cloud infrastructure through Azure for various OpenAI workloads.
+
+Microsoft was led by Bill Gates during its early growth. Steve Ballmer became Microsoft's chief executive officer in 2000. Satya Nadella became Microsoft's chief executive officer in February 2014, succeeding Steve Ballmer. Satya Nadella previously led Microsoft's cloud and enterprise business.
+
+Microsoft's headquarters are located in Redmond, Washington, United States. The company operates globally and serves consumers, businesses, governments, educational institutions, and software developers.
+
+Microsoft generates revenue through software licensing, cloud computing services, productivity subscriptions, gaming, advertising, devices, and enterprise solutions. Its major business areas include Productivity and Business Processes, Intelligent Cloud, and More Personal Computing.
+
+Microsoft's mission is to empower every person and every organization on the planet to achieve more. The company continues investing in cloud computing, artificial intelligence, software development tools, cybersecurity, productivity applications, and gaming.

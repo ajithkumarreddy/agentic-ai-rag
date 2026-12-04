@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev:chroma": "chroma run --path ./db/chroma_db",
-    "dev:ingestion-pipeline": "tsx ./src/flows/ingestion-pipeline/index.ts"
+    "dev:ingestion-pipeline": "tsx ./src/flows/ingestion-pipeline/index.ts",
+    "dev:retrieval-pipeline": "tsx ./src/flows/retrieval-pipeline/index.ts"
   },
   "repository": {
     "type": "git",

@@ -1,3 +1,4 @@
+import { TaskType } from "@google/generative-ai";
 import type { Document } from "@langchain/core/documents";
 import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
 
@@ -14,6 +15,7 @@ const generateEmbeddings = async (chunks: Document[]): Promise<number[][]> => {
   // Initialize Google Gemini embedding model
   const embeddingModel = new GoogleGenerativeAIEmbeddings({
     model: "gemini-embedding-001",
+    taskType: TaskType.RETRIEVAL_DOCUMENT,
   });
 
   // extract only valid chunks
@@ -27,7 +29,7 @@ const generateEmbeddings = async (chunks: Document[]): Promise<number[][]> => {
   // Generate embeddings for all chunks
   let embeddings = [];
   const batchSize = 40;
-  const numberOfBatches = Math.ceil(chunks.length / batchSize);
+  const numberOfBatches = Math.ceil(validChunks.length / batchSize);
 
   for (let index = 0; index < numberOfBatches; index++) {
     const start = index * batchSize;
