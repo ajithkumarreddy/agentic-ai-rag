@@ -5,39 +5,39 @@ const splitDocuments = async (
   documents: Document[],
   chunkSize: number = 2000,
   chunkOverlap: number = 0,
-) => {
+): Promise<Document[]> => {
   console.log("Splitting documents into chunks...");
 
-  // Initialize text splitter
   const textSplitter = new CharacterTextSplitter({
     chunkSize,
     chunkOverlap,
   });
 
-  // Split documents into chunks
   const chunks = await textSplitter.splitDocuments(documents);
 
-  // Check if chunks were generated
   if (chunks.length === 0) {
     throw new Error("No chunks were generated from the documents.");
   }
 
-  // Display first 5 chunks
-  chunks.slice(0, 5).forEach((chunk, index) => {
+  // Assign unique IDs to chunks
+  const chunksWithIds: Document[] = chunks.map((chunk, index) => ({
+    ...chunk,
+    id: crypto.randomUUID(),
+    metadata: {
+      ...chunk.metadata,
+      chunkIndex: index,
+    },
+  }));
+
+  chunksWithIds.slice(0, 5).forEach((chunk, index) => {
     console.log(`\n--- Chunk ${index + 1} ---`);
+    console.log(`ID: ${chunk.id}`);
     console.log(`Source: ${chunk.metadata.source}`);
     console.log(`Length: ${chunk.pageContent.length} characters`);
-    console.log("Content:");
     console.log(chunk.pageContent);
-    console.log("-".repeat(50));
   });
 
-  // Display remaining chunk count
-  if (chunks.length > 5) {
-    console.log(`\n... and ${chunks.length - 5} more chunks`);
-  }
-
-  return chunks;
+  return chunksWithIds;
 };
 
 export default splitDocuments;
