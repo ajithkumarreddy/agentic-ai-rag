@@ -7,7 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev:chroma": "chroma run --path ./db/chroma_db",
     "dev:ingestion-pipeline": "tsx ./src/flows/basic-rag-system/ingestion-pipeline/index.ts",
-    "dev:retrieval-pipeline": "tsx ./src/flows/basic-rag-system/retrieval-pipeline/index.ts"
+    "dev:retrieval-pipeline": "tsx ./src/flows/basic-rag-system/retrieval-pipeline/index.ts",
+    "dev:basic-rag-agent": "tsx ./src/flows/basic-rag-system/index.ts"
   },
   "repository": {
     "type": "git",

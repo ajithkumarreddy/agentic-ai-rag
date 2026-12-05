@@ -3,43 +3,50 @@ import retrieveDocuments from "./retrieval-pipeline/index.js";
 
 async function main() {
   try {
-    // simulate user query
-    const userQuery = "";
+    // Simulate user query
+    const query = "How much did Microsoft pay to acquire GitHub?";
 
-    // RAG knowledge base
-    const docs = await retrieveDocuments(userQuery);
+    // Retrieve relevant documents
+    const docs = await retrieveDocuments(query);
 
-    // extract pageContent
-    const context = docs.map((doc, index) => doc.pageContent);
+    // Extract pageContent
+    const context = docs.map((doc) => doc.pageContent).join("\n\n");
 
-    // agent
+    // Create agent
     const agent = createLLMAgent([], undefined, {
       systemPrompt: `
-            You are an intelligent assistant
+        You are an intelligent assistant.
 
-            Where you have access to vector database knowledge. 
-            You should only answer from the knowledge base that you have access to.
+        You have access to the following knowledge base context:
 
-            If you don't find any relevant information.
-            Please inform the user that you don't know about the query asked.
-        `,
+        <context>
+        ${context}
+        </context>
+
+        Instructions:
+        - Answer the user's question using only the provided context.
+        - Do not use external knowledge or make assumptions.
+        - If the answer is not available in the context, inform the user that you don't know.
+      `,
     });
 
-    // agent invoke
+    // Invoke agent
     const response = await agent.invoke({
       messages: [
         {
           role: "user",
-          content: "",
+          content: query,
         },
       ],
     });
 
-    const lastMessage = response?.messages.at(-1);
+    const lastMessage = response.messages.at(-1);
 
-    console.log("--- Agent Reponse: --- \n");
-    console.log(lastMessage);
-  } catch (error) {}
+    console.log("--- Agent Response ---\n");
+    console.log(lastMessage?.content);
+  } catch (error) {
+    console.error("RAG execution failed:", error);
+  }
 }
 
 main().catch(console.error);
