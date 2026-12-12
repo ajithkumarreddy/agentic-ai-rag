@@ -8,7 +8,8 @@
     "dev:chroma": "chroma run --path ./db/chroma_db",
     "dev:ingestion-pipeline": "tsx ./src/flows/basic-rag-system/ingestion-pipeline/index.ts",
     "dev:retrieval-pipeline": "tsx ./src/flows/basic-rag-system/retrieval-pipeline/index.ts",
-    "dev:basic-rag-agent": "tsx ./src/flows/basic-rag-system/index.ts"
+    "dev:basic-rag-agent": "tsx ./src/flows/basic-rag-system/index.ts",
+    "dev:query-rewriting": "tsx ./src/flows/query-rewriting/index.ts"
   },
   "repository": {
     "type": "git",
@@ -27,6 +28,7 @@
     "@langchain/classic": "^1.0.63",
     "@langchain/core": "^1.5.2",
     "@langchain/google-genai": "^2.3.8",
+    "@langchain/langgraph": "^1.7.7",
     "@langchain/textsplitters": "^1.0.2",
     "chromadb": "^3.5.0",
     "langchain": "^1.6.9",
