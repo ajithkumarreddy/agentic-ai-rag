@@ -2,12 +2,15 @@ import { END, MemorySaver, START, StateGraph } from "@langchain/langgraph";
 import { HumanMessage } from "langchain";
 import GraphState from "./graphState.js";
 import rewriteQuery from "./nodes/rewriteQuery.js";
+import retrieveContext from "./nodes/retrieveContext.js";
 
 // workflow
 const workflow = new StateGraph(GraphState)
   .addNode("rewrite_query", rewriteQuery)
+  .addNode("retrieve_context", retrieveContext)
   .addEdge(START, "rewrite_query")
-  .addEdge("rewrite_query", END);
+  .addEdge("rewrite_query", "retrieve_context")
+  .addEdge("retrieve_context", END);
 
 const checkpointer = new MemorySaver();
 

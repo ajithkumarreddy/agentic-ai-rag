@@ -2,6 +2,7 @@ import { HumanMessage } from "langchain";
 import type GraphState from "../graphState.js";
 import queryRewriteAgent from "../agents/queryRewriteAgent.js";
 
+// async node
 const rewriteQuery = async (state: typeof GraphState.State) => {
   const { query, messages } = state;
 

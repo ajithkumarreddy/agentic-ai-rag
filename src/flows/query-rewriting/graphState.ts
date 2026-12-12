@@ -6,6 +6,7 @@ const GraphState = new StateSchema({
   messages: MessagesValue,
   query: z.string(),
   standaloneQuery: z.string(),
+  context: z.string(),
 });
 
 export default GraphState;
