@@ -10,7 +10,6 @@ const retrieveContext = async (state: typeof GraphState.State) => {
   const context = docs.map((doc) => doc.pageContent).join("\n\n");
 
   console.log("\n--- Retrieved Documents ---");
-  console.log("Query:", standaloneQuery);
   console.log("Documents:", docs.length);
 
   return {

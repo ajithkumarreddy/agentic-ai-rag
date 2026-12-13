@@ -24,6 +24,7 @@
   },
   "homepage": "https://github.com/ajithkumarreddy/agentic-ai-rag#readme",
   "dependencies": {
+    "@chroma-core/default-embed": "^0.1.9",
     "@google/generative-ai": "^0.24.1",
     "@langchain/classic": "^1.0.63",
     "@langchain/core": "^1.5.2",
