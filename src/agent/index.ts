@@ -11,7 +11,7 @@ type AgentOptions = Omit<
   "model" | "tools" | "responseFormat"
 >;
 
-const model = new ChatGoogleGenerativeAI({
+export const model = new ChatGoogleGenerativeAI({
   model: "gemini-3.5-flash-lite",
   temperature: 0,
   maxRetries: 3,
