@@ -9,7 +9,8 @@
     "dev:ingestion-pipeline": "tsx ./src/flows/basic-rag-system/ingestion-pipeline/index.ts",
     "dev:retrieval-pipeline": "tsx ./src/flows/basic-rag-system/retrieval-pipeline/index.ts",
     "dev:basic-rag-agent": "tsx ./src/flows/basic-rag-system/index.ts",
-    "dev:query-rewriting": "tsx ./src/flows/query-rewriting/index.ts"
+    "dev:query-rewriting": "tsx ./src/flows/query-rewriting/index.ts",
+    "dev:recursive-character-chunking": "tsx ./src/flows/chunking-techniques/recursive-character-chunking.ts"
   },
   "repository": {
     "type": "git",

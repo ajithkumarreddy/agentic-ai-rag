@@ -1,4 +1,7 @@
-import { CharacterTextSplitter } from "@langchain/textsplitters";
+import {
+  CharacterTextSplitter,
+  RecursiveCharacterTextSplitter,
+} from "@langchain/textsplitters";
 import type { Document } from "langchain";
 
 const splitDocuments = async (
@@ -11,7 +14,15 @@ const splitDocuments = async (
   const textSplitter = new CharacterTextSplitter({
     chunkSize,
     chunkOverlap,
+    separator: "\n\n",
   });
+
+  // or recursive text splitter
+  // const textSplitter = new RecursiveCharacterTextSplitter({
+  //   chunkSize,
+  //   chunkOverlap,
+  //   separators: ["\n\n", "\n", ".", ",", " "],
+  // });
 
   const chunks = await textSplitter.splitDocuments(documents);
 
