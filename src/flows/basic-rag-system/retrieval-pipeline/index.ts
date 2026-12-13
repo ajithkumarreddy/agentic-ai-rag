@@ -56,11 +56,11 @@ const retrieveDocuments = async (query: string): Promise<Document[]> => {
   // Display results
   console.log("--- Context ---");
 
-  relevantDocs.forEach((doc, index) => {
-    console.log(`Document ${index + 1}:`);
-    console.log(doc.pageContent);
-    console.log("");
-  });
+  // relevantDocs.forEach((doc, index) => {
+  //   console.log(`Document ${index + 1}:`);
+  //   console.log(doc.pageContent);
+  //   console.log("");
+  // });
 
   return relevantDocs;
 };

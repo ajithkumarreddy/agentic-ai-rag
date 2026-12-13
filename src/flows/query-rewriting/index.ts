@@ -1,24 +1,26 @@
 import { END, MemorySaver, START, StateGraph } from "@langchain/langgraph";
-import { HumanMessage } from "langchain";
+import { HumanMessage } from "@langchain/core/messages";
+
 import GraphState from "./graphState.js";
 import rewriteQuery from "./nodes/rewriteQuery.js";
 import retrieveContext from "./nodes/retrieveContext.js";
+import generateAnswer from "./nodes/generateAnswer.js";
 
-// workflow
+// Workflow
 const workflow = new StateGraph(GraphState)
   .addNode("rewrite_query", rewriteQuery)
   .addNode("retrieve_context", retrieveContext)
+  .addNode("generate_answer", generateAnswer)
   .addEdge(START, "rewrite_query")
   .addEdge("rewrite_query", "retrieve_context")
-  .addEdge("retrieve_context", END);
+  .addEdge("retrieve_context", "generate_answer")
+  .addEdge("generate_answer", END);
 
 const checkpointer = new MemorySaver();
 
-const app = workflow.compile({
-  checkpointer,
-});
+const app = workflow.compile({ checkpointer });
 
-// chat
+// Chat
 const chat = async (query: string) => {
   const config = {
     configurable: {
@@ -26,32 +28,33 @@ const chat = async (query: string) => {
     },
   };
 
-  try {
-    const response = await app.invoke(
-      {
-        messages: [new HumanMessage(query)],
-        query,
-        standaloneQuery: "",
-      },
-      config,
-    );
+  const response = await app.invoke(
+    {
+      messages: [new HumanMessage(query)],
+      query,
+      standaloneQuery: "",
+      context: "",
+    },
+    config,
+  );
 
-    console.log(`\n Original query: ${query}`);
+  console.log("\nOriginal query:", query);
+  console.log("Standalone query:", response.standaloneQuery);
 
-    console.log(`\n Standalone query: ${response.standaloneQuery}`);
+  const lastMessage = response.messages.at(-1);
 
-    return response.standaloneQuery;
-  } catch (error) {
-    throw error;
-  }
+  console.log(
+    "Answer:",
+    typeof lastMessage?.content === "string"
+      ? lastMessage.content
+      : lastMessage?.content,
+  );
 };
 
-// main function
+// Main
 async function main() {
-  await chat("How much did Microsoft pay to acquire Github?");
-
+  await chat("How much did Microsoft pay to acquire GitHub?");
   await chat("When did this happen?");
-
   await chat("Who was the CEO of the company?");
 }
 
