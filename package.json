@@ -11,7 +11,8 @@
     "dev:basic-rag-agent": "tsx ./src/flows/basic-rag-system/index.ts",
     "dev:query-rewriting": "tsx ./src/flows/query-rewriting/index.ts",
     "dev:recursive-character-chunking": "tsx ./src/flows/chunking-techniques/recursive-character-chunking.ts",
-    "dev:agentic-chunking": "tsx ./src/flows/chunking-techniques/agentic-chunking.ts"
+    "dev:agentic-chunking": "tsx ./src/flows/chunking-techniques/agentic-chunking.ts",
+    "dev:basic-similarity-search": "tsx ./src/flows/advanced-document-retrieval/similarity-search.ts"
   },
   "repository": {
     "type": "git",
