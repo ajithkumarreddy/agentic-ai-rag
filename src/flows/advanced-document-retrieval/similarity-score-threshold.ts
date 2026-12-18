@@ -3,6 +3,11 @@ import { ChromaClient } from "chromadb";
 import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
 import { TaskType } from "@google/generative-ai";
 
+/**
+ * METHOD 2: Similarity with Score Threshold
+ * Only returns documents above a certain similarity score
+ */
+
 async function main() {
   // chroma db client
   const chromaClient = new ChromaClient();

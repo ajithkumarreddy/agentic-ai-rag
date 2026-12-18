@@ -3,6 +3,11 @@ import { ChromaClient } from "chromadb";
 import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
 import { TaskType } from "@google/generative-ai";
 
+/**
+ * METHOD 1: Basic Similarity Search
+ * Returns the top k most similar documents
+ */
+
 async function main() {
   // chroma db client
   const chromaClient = new ChromaClient();
