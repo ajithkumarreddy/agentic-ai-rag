@@ -13,7 +13,9 @@
     "dev:recursive-character-chunking": "tsx ./src/flows/chunking-techniques/recursive-character-chunking.ts",
     "dev:agentic-chunking": "tsx ./src/flows/chunking-techniques/agentic-chunking.ts",
     "dev:basic-similarity-search": "tsx ./src/flows/advanced-document-retrieval/similarity-search.ts",
-    "dev:similarity-score-threshold": "tsx ./src/flows/advanced-document-retrieval/similarity-score-threshold.ts"
+    "dev:similarity-score-threshold": "tsx ./src/flows/advanced-document-retrieval/similarity-score-threshold.ts",
+    "dev:multi-query-retrieval": "tsx ./src/flows/multi-query-retrieval/index.ts",
+    "dev:reciprocal-rank-fusion": "src ./src/flows/reciprocal-rank-fusion/index.ts"
   },
   "repository": {
     "type": "git",
@@ -43,6 +45,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "concurrently": "^10.1.0",
     "dotenv": "^18.0.10",
     "nodemon": "^3.1.14",
     "tsx": "^4.23.15",
