@@ -15,7 +15,7 @@
     "dev:basic-similarity-search": "tsx ./src/flows/advanced-document-retrieval/similarity-search.ts",
     "dev:similarity-score-threshold": "tsx ./src/flows/advanced-document-retrieval/similarity-score-threshold.ts",
     "dev:multi-query-retrieval": "tsx ./src/flows/multi-query-retrieval/index.ts",
-    "dev:reciprocal-rank-fusion": "src ./src/flows/reciprocal-rank-fusion/index.ts"
+    "dev:reciprocal-rank-fusion": "tsx ./src/flows/reciprocal-rank-fusion/index.ts"
   },
   "repository": {
     "type": "git",
