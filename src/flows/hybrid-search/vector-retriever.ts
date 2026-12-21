@@ -1,71 +1,95 @@
 import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
 import { ChromaClient } from "chromadb";
-import { documents } from "./documents.js";
+import { Document } from "@langchain/core/documents";
 import { TaskType } from "@google/generative-ai";
-import { Document } from "langchain";
+import { documents } from "./documents.js";
 
-// collection name
+// Collection name
 const COLLECTION_NAME = "hybrid_search_documents";
 
-// collection
+// ChromaDB client
+const chromaClient = new ChromaClient();
+
+// Document embedding model
+const documentEmbeddingModel = new GoogleGenerativeAIEmbeddings({
+  model: "gemini-embedding-001",
+  taskType: TaskType.RETRIEVAL_DOCUMENT,
+});
+
+// Query embedding model
+const queryEmbeddingModel = new GoogleGenerativeAIEmbeddings({
+  model: "gemini-embedding-001",
+  taskType: TaskType.RETRIEVAL_QUERY,
+});
+
+// Collection
 let collection: Awaited<
   ReturnType<ChromaClient["getOrCreateCollection"]>
 > | null = null;
 
+// Initialize vector retriever
 const initializeVectorRetriever = async () => {
-  // documents embedding model
-  const documentEmbeddingModel = new GoogleGenerativeAIEmbeddings({
-    model: "gemini-embedding-001",
-    taskType: TaskType.RETRIEVAL_DOCUMENT,
-  });
-
-  // chroma client
-  const chromaClient = new ChromaClient();
-
-  // create collection
-  collection = await chromaClient.getOrCreateCollection({
+  const vectorCollection = await chromaClient.getOrCreateCollection({
     name: COLLECTION_NAME,
     metadata: {
       "hnsw:space": "cosine",
     },
   });
 
-  // embed documents
+  // Generate document embeddings
   const embeddings = await documentEmbeddingModel.embedDocuments(
     documents.map((doc) => doc.pageContent),
   );
 
-  // store embeddings in vector db
-  await collection.upsert({
+  // Validate embeddings
+  if (
+    embeddings.length !== documents.length ||
+    embeddings.some((embedding) => embedding.length === 0)
+  ) {
+    throw new Error("Invalid document embeddings");
+  }
+
+  // Store documents and embeddings
+  await vectorCollection.upsert({
     ids: documents.map((doc) => String(doc.metadata.id)),
     embeddings,
     documents: documents.map((doc) => doc.pageContent),
     metadatas: documents.map((doc) => doc.metadata),
   });
 
+  // Assign collection after successful indexing
+  collection = vectorCollection;
+
   console.log("Vector retriever initialized successfully");
 };
 
-const retrieveVectorDocuments = async (query: string) => {
-  // query embedding model
-  const queryEmbeddingModel = new GoogleGenerativeAIEmbeddings({
-    model: "gemini-embedding-001",
-    taskType: TaskType.RETRIEVAL_QUERY,
-  });
+// Retrieve vector documents
+const retrieveVectorDocuments = async (
+  query: string,
+  k: number = 3,
+): Promise<Document[]> => {
+  if (!collection) {
+    throw new Error(
+      "Vector retriever not initialized. Call initializeVectorRetriever() first.",
+    );
+  }
 
-  // query embeddings
+  // Generate query embedding
   const queryEmbedding = await queryEmbeddingModel.embedQuery(query);
 
-  const results = await collection?.query({
+  // Search ChromaDB
+  const results = await collection.query({
     queryEmbeddings: [queryEmbedding],
-    nResults: 3,
+    nResults: k,
     include: ["documents", "metadatas", "distances"],
   });
 
-  const retrievedDocuments: Document[] = [];
+  // Extract results
+  const resultDocuments = results.documents[0] ?? [];
+  const resultMetadata = results.metadatas[0] ?? [];
 
-  const resultDocuments = results?.documents[0] ?? [];
-  const resultMetadata = results?.metadatas[0] ?? [];
+  // Convert into LangChain Documents
+  const retrievedDocuments: Document[] = [];
 
   resultDocuments.forEach((content, index) => {
     if (content === null) return;
